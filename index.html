@@ -479,6 +479,7 @@ document.querySelectorAll('#pred2 button').forEach(b=>b.onclick=()=>{
   $('btnToTashika').style.display='block';
 });
 $('btnToTashika').onclick=()=>show('scr-tashika');
+$('btnToMission').onclick=()=>show('scr-mission'); // ステップ2の「ミッションへすすむ」（バインド漏れ修正）
 
 // ===== 3. たしかめる =====
 let t1Done=false, dotsDone=false;
@@ -507,6 +508,7 @@ function buildDots(){
 // ===== 4. ミッション =====
 let ST=null;
 document.querySelectorAll('[data-star]').forEach(b=>b.addEventListener('click',()=>startStar(b.dataset.star)));
+$('btnSakumon').onclick=()=>show('scr-build'); // ★4 作問ボタン（バインド漏れ修正）
 function startStar(key){
   const prog=loadBest()[key]||0;
   ST={key, idx:prog>=MISSIONS[key].problems.length?0:prog, score:0, input:'', bye:null, done:new Set()};
